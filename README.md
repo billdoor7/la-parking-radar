@@ -1,18 +1,28 @@
 # LA Parking Radar
-A mobile-first, no-account curb parking map for the City of Los Angeles. Pan or pinch to zoom, search a metered block, and inspect public meter, street-sweeping and preferential parking district data. This map does not provide live occupancy or parking predictions.
+A mobile-first public curb parking guide for Los Angeles, Long Beach, Culver City and Pasadena. [Open the map](https://billdoor7.github.io/la-parking-radar/).
 
-## Open or deploy
-- Open `index.html` with internet access for the basemap.
-- For GitHub Pages: upload `index.html` and this README into a public repository. In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, and save. No build, keys or backend required. Leaflet is bundled; its license is included in LEAFLET-LICENSE.txt.
-- Optional local preview: `python3 -m http.server 8765` in this folder; open `http://localhost:8765`.
+Choose a city, or choose a **day and hour** under Historical parking odds. Try **Friday, 7–8 p.m.** and **Downtown** for a first example. Green is 70% or higher, yellow 40–69%, red below 40%. An unmarked block does not have a qualifying estimate. Pick a colored marker for the sample count and time window.
 
-## Sources and limits
-Snapshot Dec. 13, 2026 (Pacific). The map deliberately does not declare any curb legal or vacant.
-- [LADOT metered parking inventory](https://data.lacity.org/d/s49e-q6j2): point positions, block faces, published rates and limits. The feed used does not expose operating hours or permit/curb-specific restrictions.
-- [StreetsLA posted sweeping areas](https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0): city route areas and published day, time and week text. Areas are simplified and do not identify individual sides of a street. The day filter is not a holiday or date calculator.
-- [LADOT preferential district boundaries](https://maps.lacity.org/arcgis/rest/services/Permits/BOE_Permits_Geocoder/MapServer/403): approximate district polygons. These are not equivalent to posted curb-level rules.
-- Basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); Leaflet 1.9.4. Internet is needed for map tiles.
-- Posted signs, temporary notices and the meter display take precedence. This release covers city datasets, not all municipalities in LA County.
+## Current coverage
+| City | Parking map | Sweeping and permits |
+|---|---|---|
+| Los Angeles | LADOT meter points and historical odds on qualifying meter-sensor block faces | Sweeping route areas and preferential district boundaries |
+| Long Beach | The city’s published meter rates, hours and limits by area, shown as reference pins | Sweeping area schedules and the official permit map link |
+| Culver City | Downtown public garages; official meter map linked | Daytime street-sweeping lines and official nighttime/permit map links |
+| Pasadena | Active city meter locations and meter districts | Daytime sweeping areas and the city’s permit/overnight parking guide |
 
-## Next milestone
-Validate historical sensor coverage and reporting freshness before showing estimated odds. Restrict any score to sampled blocks and time windows with adequate evidence; label missing history instead of assigning a probability.
+Only Los Angeles had a verified, machine-readable curb-sensor archive. No score is assigned to other cities or unobserved curbs. Area and district layers are not curb-side rules. Posted signs, temporary notices and meters take precedence.
+
+## How the estimates work
+- Data: [LADOT monthly sensor archive](https://data.lacity.org/d/cj8s-ivry), September and October 2026. Joined on `SpaceID` to the [LADOT meter inventory](https://data.lacity.org/d/s49e-q6j2). Grouped by the city’s published block-face label. Markers indicate the center of known sensor locations on that block face, not the location of an available spot.
+- Sampled the last reported state on a 15-minute grid (Pacific time). Unknown states or observations older than 12 hours were excluded. Included meters with known observations on at least 12 dates. For each sampled moment, at least three sensors and at least 70% of the block face’s eligible sensors had to report a usable state.
+- In each day-of-week/hour bucket, the estimate is the share of comparable sampled moments with **at least one monitored space vacant**. At least eight distinct dates and 24 snapshots were required. Four within-hour snapshots are correlated; the app displays dates as well as snapshots and does not claim a confidence interval.
+- This is not the chance of finding a legal, accessible or reserved spot on arrival. No curb legality, holiday, special event, unmonitored spots, or live occupancy adjustments are included.
+
+## Official data
+- LA: [meter inventory](https://data.lacity.org/d/s49e-q6j2), [StreetsLA posted sweeping](https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0), [LADOT preferential districts](https://maps.lacity.org/arcgis/rest/services/Permits/BOE_Permits_Geocoder/MapServer/403).
+- Long Beach: [city meter guide](https://www.longbeach.gov/parking/meters/), [city sweeping areas](https://services6.arcgis.com/yCArG7wGXGyWLqav/ArcGIS/rest/services/Street_Sweeping/FeatureServer/0). Published paired sweep days do not specify which side.
+- Culver City: [city sweeping guide](https://www.culvercity.gov/Services/Environmental-Programs/Street-Sweeping), [city daytime sweeping lines](https://services2.arcgis.com/LNAhiRpezPbHTIUO/arcgis/rest/services/Draftv1_Street_Sweeping_Map_WFL1/FeatureServer/0), [downtown parking](https://www.culvercity.gov/Services/Parking-Streets-Transportation/Downtown-Parking).
+- Pasadena: [city meter locations](https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Meters/FeatureServer/0), [meter districts](https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Meter_Districts/FeatureServer/1), [city sweeping map](https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_Sweeping/FeatureServer/0).
+
+This is a static GitHub Pages site. Leaflet is bundled; see its included license. Basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Map tiles require internet.
