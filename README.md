@@ -59,3 +59,8 @@ The camera catalog includes [Caltrans District 7’s published traffic cameras](
 - The planner shows verified free and paid options by estimated cost, then published but variable rates, meters, and historical odds. Estimates are only provided where the published rate can be reasonably applied to the selected stay. Neither a listed rate nor historical sensor data implies present availability.
 - The aerial photographs contain real shadows; the optional Soften shadows setting brightens dark tones without changing overlays or implying recovery of obscured features.
 - The camera viewer recognizes a tested Caltrans “Temporarily Unavailable” image template, even when the server returns HTTP 200 and the catalog says in service. This is checked on the selected camera. Other player failures turn gray; manual flagging remains for unrecognized slates.
+
+## V5.3: Interactive kittens and phone controls
+
+- Click, tap or use Enter on either kitten to stop that car and make it smile. Activate the kitten again to let it drive. Desktop laps are slower, both lanes have parking spaces, and reduced-motion preferences are respected.
+- Phone layouts use side-by-side stay and walk filters, smaller camera preset grids, collapsible secondary controls, and short results/viewer links. Success and attribution helper lines are visually tucked away on phones; search errors remain visible.
