@@ -769,10 +769,86 @@ main[data-view="plan"] .map-below{grid-column:2;border-right:1px solid var(--lin
 }
 @media(max-width:370px){.badge{display:none}.places button{padding:6px}.top{padding-inline:9px}}
 
+/* Header sprites are vector pixels, so there is nothing extra to download. */
+.kitten-banner{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex:1;min-width:75px}
+.kitten-road{display:block;width:min(100%,280px);height:auto;max-height:52px;overflow:hidden}
+.kitten-trip,.kitten-facing{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite}
+.kitten-trip-one{animation:kitty-drive-a 15s linear infinite}
+.kitten-trip-two{--cat:#fff1d4;--ear:#f4bca5;--spot:#dfba93;--body:#76d6c9;--trim:#358b88;animation:kitty-drive-b 17s linear infinite}
+.kitten-trip-one .kitten-facing{animation:kitty-turn-a 15s steps(1,end) infinite}
+.kitten-trip-two .kitten-facing{animation:kitty-turn-b 17s steps(1,end) infinite}
+@keyframes kitty-drive-a{0%,100%{transform:translate(4px,0)} 43%,53%{transform:translate(247px,0)} 95%{transform:translate(4px,0)}}
+@keyframes kitty-drive-b{0%,100%{transform:translate(224px,21px)} 44%,54%{transform:translate(12px,21px)} 95%{transform:translate(224px,21px)}}
+@keyframes kitty-turn-a{0%{transform:scaleX(1)} 49%{transform:scaleX(-1)} 98%,100%{transform:scaleX(1)}}
+@keyframes kitty-turn-b{0%{transform:scaleX(-1)} 50%{transform:scaleX(1)} 98%,100%{transform:scaleX(-1)}}
+.kitten-banner[data-paused="true"] :is(.kitten-trip,.kitten-facing){animation-play-state:paused}
+#kitten-motion{flex:none;display:grid;place-items:center;width:36px;height:40px;background:transparent;color:#dcf4cf;border:1px solid transparent;border-radius:7px;line-height:1;font-weight:850}
+#kitten-motion:hover{background:#234d3d}
+@media(prefers-reduced-motion:reduce){
+ .kitten-banner:not([data-user-play="true"]) :is(.kitten-trip,.kitten-facing){animation-play-state:paused}
+}
+.mapwrap{position:relative}
+.basemap-control{position:absolute;top:10px;right:10px;z-index:600;display:flex;flex-direction:column;align-items:flex-end;max-width:calc(100% - 65px);gap:3px;pointer-events:none}
+.basemap-control label,.basemap-control p:not(:empty){background:#fbfdf8;color:#17362b;padding:6px 9px;border:1px solid #91a99c;border-radius:7px;box-shadow:0 2px 5px #092c2345}
+.basemap-control label{pointer-events:auto;cursor:pointer;font-size:12px;font-weight:750;min-height:38px;gap:5px;display:flex;align-items:center}
+.basemap-control input{accent-color:#23634d}
+#imagery-message{max-width:230px}
+#camera-resize{display:none}
+@media(min-width:881px){
+ main[data-view="cams"]{grid-template-columns:minmax(210px,clamp(210px,21vw,290px)) minmax(0,1fr) 12px var(--camera-width,clamp(250px,26vw,345px))}
+ main[data-view="cams"] #camera-preview{grid-column:4;border-left:0}
+ main[data-view="cams"] #camera-resize{display:grid;grid-column:3;grid-row:1;place-items:center;touch-action:none;cursor:col-resize;min-width:0;background:#e7eee8;border-inline:1px solid #becdc1;outline-offset:-3px;user-select:none}
+ #camera-resize::after{content:'';height:38px;width:3px;border-radius:3px;background:#527962;box-shadow:3px 0 0 #a2beaa}
+ #camera-resize:hover,#camera-resize:focus-visible,main[data-resizing="true"] #camera-resize{background:#cfe7d5}
+ main[data-resizing="true"],main[data-resizing="true"] *{cursor:col-resize!important;user-select:none!important}
+}
+@media(max-width:880px){
+ .kitten-road{max-width:205px}
+ #kitten-motion{width:44px;height:44px}
+ .basemap-control label{min-height:44px}
+}
+@media(max-width:580px){
+ header{gap:5px}
+ header .badge{display:none}
+ header .brand{gap:7px;flex-shrink:0}
+ .kitten-banner{gap:0}
+ .kitten-road{min-width:46px}
+}
+@media(max-width:350px){header h1{font-size:18px}.kitten-banner{min-width:0}#kitten-motion{width:35px}}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo" aria-hidden="true">P</span><div><p class="kicker">LA &amp; Orange County</p><h1>LA Parking Radar</h1></div></div><span class="badge">V5 · Mobile parking guide</span></header>
+<header><div class="brand"><span class="logo" aria-hidden="true">P</span><div><p class="kicker">LA &amp; Orange County</p><h1>LA Parking Radar</h1></div></div><div class="kitten-banner">
+<svg class="kitten-road" viewBox="0 0 296 56" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<defs>
+ <g id="pixel-kitten-car">
+  <path fill="#081c18" d="M3 27h37v2H3z"/>
+  <path fill="#31524d" d="M5 23h9v5H5zm24 0h9v5h-9z"/>
+  <path fill="#bfd9c5" d="M8 25h3v2H8zm24 0h3v2h-3z"/>
+  <path fill="var(--cat,#efad61)" d="M13 3h3v3h2v3h8V6h2V3h3v14H13z"/>
+  <path fill="var(--ear,#ffce98)" d="M14 4h2v4h-2zm14 0h2v4h-2z"/>
+  <path fill="var(--spot,#d88749)" d="M19 8h2v4h-2zm4 0h2v3h-2z"/>
+  <path fill="#30251d" d="M16 11h2v3h-2zm11 0h2v3h-2zm-7 3h4v2h-4z"/>
+  <path fill="#f9ead1" d="M15 14h4v2h-4zm10 0h4v2h-4z"/>
+  <path fill="var(--body,#ff795f)" d="M5 16h27v2h6v2h4v6H2v-6h3z"/>
+  <path fill="var(--trim,#b7463b)" d="M2 23h40v3H2z"/>
+  <path fill="#ffe49b" d="M38 20h4v3h-4z"/>
+  <path fill="#ff9d91" d="M2 20h3v3H2z"/>
+  <path fill="#8ee3d2" d="M33 17h2v4h-2z"/>
+ </g>
+</defs>
+<path fill="#244a3d" d="M0 8h296v41H0z"/>
+<path fill="#3f6652" d="M0 8h296v2H0zm0 39h296v2H0z"/>
+<path fill="#b5cc93" d="M2 28h13v2H2zm23 0h13v2H25zm23 0h13v2H48zm23 0h13v2H71zm23 0h13v2H94zm23 0h13v2h-13zm23 0h13v2h-13zm23 0h13v2h-13zm23 0h13v2h-13zm23 0h13v2h-13zm23 0h13v2h-13zm23 0h13v2h-13zm23 0h13v2h-13z" opacity=".52"/>
+<path fill="#b8e696" d="M251 11h44v15h-2V13h-40v13h-2z" opacity=".7"/>
+<path fill="#c7fda6" d="M272 13h8v2h2v5h-2v2h-5v4h-3zm3 2v5h4v-5z" opacity=".65"/>
+<g class="kitten-trip kitten-trip-one"><g class="kitten-facing"><use href="#pixel-kitten-car"/></g></g>
+<g class="kitten-trip kitten-trip-two"><g class="kitten-facing"><use href="#pixel-kitten-car"/></g></g>
+</svg>
+<button id="kitten-motion" type="button" aria-label="Pause kitten animation" aria-pressed="false" title="Pause kitten animation"><span aria-hidden="true">Ⅱ</span></button>
+</div>
+<span class="badge">V5.1 · Parking guide</span></header>
 <main>
 <aside aria-label="Parking controls and details"><div class="top">
 <div class="view-tabs" role="tablist" aria-label="Parking view">
@@ -791,7 +867,7 @@ main[data-view="plan"] .map-below{grid-column:2;border-right:1px solid var(--lin
 <p id="destination-status" class="caption helper" aria-live="polite"></p>
 <div id="destination-matches" role="listbox" aria-label="Destination suggestions"></div>
 <div class="controlrow helper"><label for="plan-radius" class="caption">Maximum walk</label><select id="plan-radius"><option value="0.25">¼ mile</option><option value="0.5" selected>½ mile</option><option value="1">1 mile</option></select></div>
-<div class="controlrow helper"><label class="caption" for="plan-stay">Parking duration</label><select id="plan-stay"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">2 hours</option></select></div>
+<div class="controlrow helper"><label class="caption" for="plan-stay">Parking duration</label><select id="plan-stay"><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">2 hours</option></select></div>
 <label class="caption inline-check helper"><input id="plan-alternatives" type="checkbox"> Also show paid or unverified options</label>
 <a href="#planner-results" class="mobile-hop">Jump to parking results ↓</a><div class="places"><button id="map-center" type="button">Use map center</button><button id="try-downtown" type="button">Try a downtown venue</button></div>
 </form>
@@ -824,11 +900,11 @@ main[data-view="plan"] .map-below{grid-column:2;border-right:1px solid var(--lin
 <div class="legend" aria-label="Parking odds legend"><span><i style="--c:#1a7548"></i>70%+</span><span><i style="--c:#a86800"></i>40–69%</span><span><i style="--c:#ad353d"></i>Below 40%</span><span><i style="--c:#737d78"></i>Unmarked = no estimate</span></div>
 <p id="odds-note" class="caption" aria-live="polite">Choose a day and hour to see measured odds.</p></div><div class="section"><label for="search" class="label">Find a metered block or facility</label><input id="search" class="query" type="search" placeholder="Try Hollywood Blvd or Cardiff" autocomplete="off" maxlength="80"><div id="results" aria-label="Matching parking locations"></div>
 <div class="places" aria-label="Jump to an area"><button type="button" data-place="hollywood">Hollywood</button><button type="button" data-place="downtown">Downtown</button><button type="button" data-place="fairfax">Fairfax</button><button type="button" data-place="venice">Venice</button><button type="button" data-place="westwood">Westwood</button></div></div>
-<div class="section"><p class="label">Map layers</p><div class="layers"><label><input id="show-satellite" type="checkbox" checked> Satellite imagery</label>
+<div class="section"><p class="label">Map layers</p><div class="layers">
 <label><input id="show-meter" type="checkbox" checked><span class="swatch" style="--c:var(--meter)"></span>Meters &amp; parking guides</label>
 <label><input id="show-sweep" type="checkbox"><span class="swatch" style="--c:var(--sweep)"></span>Sweeping</label>
 <label><input id="show-permit" type="checkbox"><span class="swatch" style="--c:var(--permit)"></span><span id="district-label">Permit districts</span></label></div>
-<p id="imagery-message" class="caption" aria-live="polite"></p><div class="controlrow"><label for="weekday" class="caption">Sweeping day</label><select id="weekday"><option value="">All days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div id="sweep-nearby" class="caption helper" hidden aria-live="polite"></div></div>
+<div class="controlrow"><label for="weekday" class="caption">Sweeping day</label><select id="weekday"><option value="">All days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div id="sweep-nearby" class="caption helper" hidden aria-live="polite"></div></div>
 </div></div><div class="bottom" id="aside-bottom">
 <div class="section"><p class="warn" id="mode-warning"><strong>Check every posted sign.</strong> No marker doesn’t mean free, legal, or available parking. District shading doesn’t establish a permit rule for a specific curb.</p></div>
 <div class="section"><p class="label" id="detail-label">What’s on this block?</p><div id="detail" class="detail" aria-live="polite"><p class="caption">Tap a blue meter for its rate and time limit. Switch on sweeping or permit districts and tap a shaded area to see what the city publishes.</p></div></div>
@@ -838,11 +914,12 @@ main[data-view="plan"] .map-below{grid-column:2;border-right:1px solid var(--lin
 <li><a href="https://ladotparking.org/permits/ppd-permits/" target="_blank" rel="noopener noreferrer">LADOT permit rules</a></li>
 </ul><p class="caption">Historic odds are not live or a check that parking is legal. See the city links for local rules.</p></details></div>
 </div></aside>
-<section class="mapwrap" aria-label="Interactive Los Angeles map"><div id="map" aria-label="Los Angeles parking map"></div><div id="status" class="status" aria-live="polite">Loading city data…</div><noscript>Enable JavaScript to use the map.</noscript></section>
+<section class="mapwrap" aria-label="Interactive Los Angeles map"><div id="map" aria-label="Los Angeles parking map"></div><div class="basemap-control"><label><input id="show-satellite" type="checkbox" checked> Satellite</label><p id="imagery-message" class="caption" aria-live="polite"></p></div><div id="status" class="status" aria-live="polite">Loading city data…</div><noscript>Enable JavaScript to use the map.</noscript></section>
 <section id="planner-results" class="map-below" aria-labelledby="ranking-title">
 <div class="below-head"><div><p class="label">Near your destination</p><h2 id="ranking-title">Free parking options</h2></div><p id="ranking-time" class="caption"></p></div>
 <div id="ranking-list" aria-live="polite"><p class="caption">Find a destination to compare nearby options.</p></div>
 </section>
+<div id="camera-resize" role="separator" tabindex="0" aria-label="Resize camera viewer" aria-orientation="vertical" aria-controls="camera-preview" aria-valuemin="235" aria-valuemax="720" aria-valuenow="345" title="Drag to resize; double-click to reset" hidden></div>
 <section id="camera-preview" class="map-below" aria-labelledby="camera-title" hidden>
 <div class="below-head"><div><p class="label">Caltrans traffic cameras</p><h2 id="camera-title">Camera viewer</h2></div></div>
 <div id="camera-media"><p class="caption">Choose a camera from the map or list.</p></div>
@@ -878,7 +955,7 @@ let selected=Object.hasOwn(cities,params.get('city')||'')?params.get('city'):(ci
 choice.value=selected;
 const tabs=['plan','street','public','cams'];let mode=tabs.includes(params.get('tab'))?params.get('tab'):'plan';
 const map=L.map('map',{zoomControl:true,minZoom:9,maxZoom:19}).setView(cities[selected].center,cities[selected].zoom);
-const streets=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);
+const streets=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19});
 for(const [pane,z] of [['permitPane',350],['sweepPane',360],['meterPane',410],['oddsPane',430]])map.createPane(pane).style.zIndex=z;
 const lotMarkers=L.layerGroup().addTo(map);
 const canvas=L.canvas({padding:.4,pane:'meterPane'}), markers=L.layerGroup().addTo(map), scores=L.layerGroup().addTo(map);
@@ -1005,7 +1082,7 @@ function setTabs(){
  }
  const cityMode=mode==='street'||mode==='public';document.querySelector('main').dataset.view=mode;
  E('city-controls').hidden=false;E('city-note').hidden=!cityMode;E('city-links').hidden=!cityMode;E('aside-bottom').hidden=!cityMode;
- E('planner-results').hidden=mode!=='plan';E('camera-preview').hidden=mode!=='cams';
+ E('planner-results').hidden=mode!=='plan';E('camera-preview').hidden=mode!=='cams';E('camera-resize').hidden=mode!=='cams';
  document.querySelector('main').classList.toggle('with-below',!cityMode);
  E('detail-label').textContent=mode==='public'?'Facility pricing':'What’s on this block?';
  if(mode==='public'){
@@ -1294,7 +1371,7 @@ streetNow.addEventListener('change',()=>{
 });
 const aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community',maxNativeZoom:19,maxZoom:19});
 function updateBasemap(){
- const on=mode==='street'&&E('show-satellite').checked;
+ const on=E('show-satellite').checked;
  if(on){if(map.hasLayer(streets))map.removeLayer(streets);if(!map.hasLayer(aerial))aerial.addTo(map);}
  else{if(map.hasLayer(aerial))map.removeLayer(aerial);if(!map.hasLayer(streets))streets.addTo(map);}
 }
@@ -1303,12 +1380,12 @@ setInterval(()=>{if(mode==='street'&&!document.hidden)streetTime();},25000);
 let imageryErrors=0;
 aerial.on('tileload',()=>{imageryErrors=0;});
 aerial.on('tileerror',()=>{
- if(mode==='street'&&E('show-satellite').checked&&++imageryErrors>=5){
+ if(E('show-satellite').checked&&++imageryErrors>=7){
   E('show-satellite').checked=false;imageryErrors=0;updateBasemap();
   E('imagery-message').textContent='Satellite imagery could not load. Showing the street map.';
  }
 });
-E('show-satellite').addEventListener('change',()=>{E('imagery-message').textContent='';});
+E('show-satellite').addEventListener('change',()=>{imageryErrors=0;E('imagery-message').textContent='';});
 
 function sweepWindow(s){
  const v=String(s??'').trim();
@@ -1493,6 +1570,69 @@ for(const b of document.querySelectorAll('[data-cam-area]'))b.addEventListener('
 camMore.addEventListener('click',()=>{cameraCap+=45;renderCameras()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&liveVideo){liveVideo.pause();}});
 
+const kittenButton=E('kitten-motion'), kittenBanner=kittenButton.closest('.kitten-banner');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let kittensPaused=reduceMotion.matches;
+function renderKittens(){
+ kittenBanner.dataset.paused=String(kittensPaused);
+ const action=(kittensPaused?'Play':'Pause')+' kitten animation';
+ kittenButton.setAttribute('aria-label',action);kittenButton.title=action;
+ kittenButton.setAttribute('aria-pressed',String(kittensPaused));
+ kittenButton.firstElementChild.textContent=kittensPaused?'▶':'Ⅱ';
+}
+kittenButton.addEventListener('click',()=>{
+ kittensPaused=!kittensPaused;
+ if(!kittensPaused)kittenBanner.dataset.userPlay='true';
+ renderKittens();
+});
+reduceMotion.addEventListener('change',e=>{
+ kittensPaused=e.matches;delete kittenBanner.dataset.userPlay;renderKittens();
+});
+renderKittens();
+
+const mapLayout=document.querySelector('main'),camDivider=E('camera-resize'),desktopCamera=matchMedia('(min-width:881px)');
+let cameraWidth=null,cameraDrag=null,mapResizeFrame=0;
+function cameraLimits(){
+ const outer=mapLayout.getBoundingClientRect();
+ const left=document.querySelector('aside').getBoundingClientRect().width;
+ const min=235;
+ return {min,max:Math.max(min,Math.floor(outer.width-left-222))};
+}
+function setCameraWidth(width){
+ if(mode!=='cams'||!desktopCamera.matches)return;
+ const {min,max}=cameraLimits();
+ if(width!==null){
+  cameraWidth=Math.round(Math.min(max,Math.max(min,width)));
+  mapLayout.style.setProperty('--camera-width',cameraWidth+'px');
+ }else{
+  cameraWidth=null;mapLayout.style.removeProperty('--camera-width');
+ }
+ const shown=Math.round(E('camera-preview').getBoundingClientRect().width);
+ camDivider.setAttribute('aria-valuemin',String(min));camDivider.setAttribute('aria-valuemax',String(max));
+ camDivider.setAttribute('aria-valuenow',String(shown));camDivider.setAttribute('aria-valuetext',shown+' pixels wide');
+ if(!mapResizeFrame)mapResizeFrame=requestAnimationFrame(()=>{mapResizeFrame=0;map.invalidateSize({pan:false,debounceMoveend:true});});
+}
+camDivider.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!desktopCamera.matches)return;
+ e.preventDefault();camDivider.focus({preventScroll:true});
+ cameraDrag={id:e.pointerId,x:e.clientX,width:E('camera-preview').getBoundingClientRect().width};
+ camDivider.setPointerCapture(e.pointerId);mapLayout.dataset.resizing='true';
+});
+camDivider.addEventListener('pointermove',e=>{
+ if(cameraDrag?.id!==e.pointerId)return;
+ setCameraWidth(cameraDrag.width+cameraDrag.x-e.clientX);
+});
+function finishResize(){cameraDrag=null;delete mapLayout.dataset.resizing;}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])camDivider.addEventListener(event,finishResize);
+camDivider.addEventListener('dblclick',()=>setCameraWidth(null));
+camDivider.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ const current=E('camera-preview').getBoundingClientRect().width, step=e.shiftKey?90:24;
+ setCameraWidth(e.key==='Home'?cameraLimits().min:e.key==='End'?cameraLimits().max:current+(e.key==='ArrowLeft'?step:-step));
+});
+window.addEventListener('resize',()=>{if(mode==='cams'&&desktopCamera.matches)setCameraWidth(cameraWidth);else finishResize();});
+
 function repaintMode(initial=false){
  setTabs();updateBasemap();streetTime(true);
  map.closePopup();
@@ -1501,8 +1641,8 @@ function repaintMode(initial=false){
  refreshMeters();refreshSweeping();refreshDistricts();refreshOdds();renderPublic(false);
  if(mode==='public'||mode==='street'){
   requestAnimationFrame(()=>{if(mode==='street'||mode==='public'){map.invalidateSize();showCity(true);}});
- }else if(mode==='cams')enterCameras();
- else{
+ }else if(mode==='cams'){enterCameras();setCameraWidth(cameraWidth);} else finishResize();
+ if(mode==='plan'){
   if(target)renderPlan(true);
   else {renderPlan();requestAnimationFrame(()=>{if(mode==='plan'){map.invalidateSize();map.setView(selected==='sa'?cities.sa.center:[34.0555,-118.25],13,{animate:false});}});}
  }
