@@ -52,3 +52,10 @@ The camera catalog includes [Caltrans District 7’s published traffic cameras](
 - Find Free Parking starts at a 60-minute stay.
 - Drag the divider next to the camera viewer to resize it on desktop, or focus it and use Left/Right and Home/End. Double-click the divider to reset. Phone layouts keep the viewer below the map.
 - The CSS and pixel SVG kitten animation can be paused and starts paused for visitors who prefer reduced motion.
+
+## V5.2: Downtown framing and cost comparison
+
+- All tabs start in the selected city. Los Angeles opens at Downtown LA, including the default traffic-camera area. The city chooser is the first shared filter. Drag the desktop panel dividers, or focus one and use the arrow keys; double-click resets it.
+- The planner shows verified free and paid options by estimated cost, then published but variable rates, meters, and historical odds. Estimates are only provided where the published rate can be reasonably applied to the selected stay. Neither a listed rate nor historical sensor data implies present availability.
+- The aerial photographs contain real shadows; the optional Soften shadows setting brightens dark tones without changing overlays or implying recovery of obscured features.
+- The camera viewer recognizes a tested Caltrans “Temporarily Unavailable” image template, even when the server returns HTTP 200 and the catalog says in service. This is checked on the selected camera. Other player failures turn gray; manual flagging remains for unrecognized slates.
