@@ -876,12 +876,102 @@ header .brand{grid-row:1;grid-column:1}header .badge{grid-row:1;grid-column:2}
 }
 @media(max-width:430px){#city-controls .section{padding-top:0}.basemap-control details:not([open]){padding:4px 7px}}
 
+/* The moving cars are the controls; these hit areas do not overlap lanes. */
+.kitten-banner{margin-bottom:4px}
+.kitten-roadwide{height:53px}
+.cat-driver{
+ --lap:44s;appearance:none;display:grid;place-items:center;border:0;border-radius:4px;background:transparent;
+ padding:0;width:50px;height:24px;pointer-events:auto;cursor:pointer;touch-action:manipulation;z-index:2;
+ animation-duration:var(--lap);
+}
+.cat-driver svg{width:42px;height:33px;margin-top:-5px;overflow:visible;pointer-events:none}
+.driver-one{--lap:44s;top:0;left:2%}
+.driver-two{--lap:51s;top:25px;left:calc(99% - 51px)}
+.cat-driver .cat-turn,.cat-driver :is(.cat-find,.cat-panic,.cat-happy){animation-duration:var(--lap)}
+.cat-driver:focus-visible{outline:2px solid #fff3ad;outline-offset:-1px}
+.cat-driver[data-happy="true"],.cat-driver[data-happy="true"] :is(.cat-turn,.cat-find,.cat-panic,.cat-happy){animation-play-state:paused}
+.cat-driver[data-happy="true"] :is(.cat-find,.cat-panic){animation:none;opacity:0}
+.cat-driver[data-happy="true"] .cat-happy{animation:none;opacity:1}
+.pixel-stall{top:1px;right:1%;width:51px;height:22px;line-height:10px;text-align:right;padding-right:4px;}
+.pixel-stall.lower-stall{top:auto;bottom:1px;right:auto;left:2%;border-top:0;border-bottom:2px solid #9fbd82;text-align:left;padding-left:2px;padding-right:0;padding-top:9px;}
+@media(prefers-reduced-motion:reduce){
+ .cat-driver,.cat-driver :is(.cat-turn,.cat-find,.cat-panic,.cat-happy){animation-play-state:paused!important}
+}
+.mobile-details>summary{list-style:none}
+.mobile-details>summary::-webkit-details-marker{display:none}
+.mobile-details:not(.extras-open)>summary{display:none}
+@media(max-width:880px){
+ header{padding:6px 12px 0;gap:5px}
+ header .brand h1{font-size:clamp(20px,5.2vw,25px)}
+ header .kicker{font-size:9px;letter-spacing:.12em;margin:0}
+ .kitten-roadwide{height:49px}
+ .cat-driver{width:44px;height:22px;}
+ .cat-driver svg{width:35px;height:29px;margin-top:-4px}
+ .driver-one{--lap:18s;top:0}.driver-two{--lap:22s;top:23px}
+ .pixel-stall{width:46px;height:19px}
+ .top{padding:7px 10px 8px}
+ .top .section{padding-block:5px}
+ .top .caption{font-size:12px;line-height:1.35}
+ .top .label{font-size:11px;line-height:1.25;letter-spacing:.06em}
+ #city-controls{padding-bottom:3px;}
+ #city-controls .section{padding:0 0 5px;}
+ #city-controls select{min-height:36px}
+ #city-note{display:none}
+ #city-links{margin:1px 0}
+ #city-links summary{min-height:26px;line-height:26px}
+ .view-tabs{gap:4px;margin-bottom:6px}
+ .view-tabs button{font-size:12px;min-height:40px;padding:4px 5px}
+ .compact-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .compact-pair .controlrow{display:block;min-width:0}
+ .compact-pair .controlrow label{display:block;margin:0 0 2px}
+ .compact-pair .controlrow select{width:100%;margin:0;min-height:39px}
+ .desktop-help{display:none!important}
+ #destination-status:empty,#destination-status[data-kind="pinned"]{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0;white-space:nowrap}
+ #destination-status:not(:empty){margin-top:4px}
+ .planner-actions{display:flex;gap:6px;align-items:center;margin-top:6px}
+ .planner-actions .places{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0}
+ .planner-actions .places button{min-height:39px;padding-inline:3px}
+ .planner-actions .mobile-hop{min-height:39px;justify-content:center;text-align:center;max-width:106px;padding:2px 5px;line-height:1.2;font-size:12px}
+ .planner-time{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .planner-time .label{margin:0;white-space:nowrap}
+ #planner-clock{font-size:12px;line-height:1.25;text-align:right}
+ .camera-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:3px}
+ .camera-shortcuts button{padding:3px 4px;min-height:38px;font-size:12px;line-height:1.18;white-space:normal}
+ #camera-list{max-height:105px}
+ #camera-status,#public-count{margin:3px 0}
+ .camera-tools-head{display:flex;gap:5px;align-items:center;justify-content:space-between}
+ .camera-tools-head .mobile-hop{font-size:12px;min-height:33px}
+ #public-list{max-height:114px}
+ #public-list button{min-height:43px}
+ #pricing-note{font-size:11px}
+ .mobile-details>summary,.mobile-details:not(.extras-open)>summary{
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:35px;
+  padding:0 7px;background:#edf4ee;border:1px solid #c2d2c7;border-radius:7px;color:#224f3e;font-size:12px;font-weight:750;
+ }
+ .mobile-details>summary::after{content:'+';font-weight:850}
+ .mobile-details[open]>summary::after{content:'−'}
+ .mobile-details[open]>summary{margin-bottom:3px}
+ .street-time-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px}
+ .street-time-head label{min-height:28px;margin:0}
+ .street-time-head .label{margin:0}
+ #street-clock{margin:0 0 4px}
+ #curb-panel .layers{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:4px}
+ #curb-panel .layers label{font-size:11px;min-height:35px;gap:3px;align-items:center}
+ #curb-panel .layers .swatch{display:none}
+ #curb-panel .legend{font-size:10px;gap:4px 7px;line-height:1.15}
+ #curb-panel .odds-controls{gap:4px}
+ #curb-panel .odds-controls select{min-height:36px}
+ #map,main.with-below #map{height:42dvh;min-height:250px}
+}
+/* Do not put the status badge underneath the satellite controls. */
+.mapwrap .status{top:auto;right:auto;left:10px;bottom:38px;max-width:calc(100% - 20px)}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo" aria-hidden="true">P</span><div><p class="kicker">LA &amp; Orange County</p><h1>LA Parking Radar</h1></div></div><div class="kitten-banner">
- <div class="kitten-roadwide" aria-hidden="true">
-  <span class="lane-center"></span><span class="pixel-stall">P</span>
+<header><div class="brand"><div><p class="kicker">LA &amp; Orange County</p><h1>LA Parking Radar</h1></div></div><div class="kitten-banner">
+ <div class="kitten-roadwide" role="group" aria-label="Pixel kittens">
+  <span class="lane-center" aria-hidden="true"></span><span class="pixel-stall" aria-hidden="true">P</span><span class="pixel-stall lower-stall" aria-hidden="true">P</span>
   <svg class="kitten-defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
    <defs>
     <g id="catframe">
@@ -915,12 +1005,12 @@ header .brand{grid-row:1;grid-column:1}header .badge{grid-row:1;grid-column:2}
     </g>
    </defs>
   </svg>
-  <div class="cat-driver driver-one"><svg viewBox="0 0 44 35" shape-rendering="crispEdges"><g class="cat-turn"><use href="#catframe"/><use class="cat-find" href="#mood-search"/><use class="cat-panic" href="#mood-panic"/><use class="cat-happy" href="#mood-happy"/></g></svg></div>
-  <div class="cat-driver driver-two"><svg viewBox="0 0 44 35" shape-rendering="crispEdges"><g class="cat-turn"><use href="#catframe"/><use class="cat-find" href="#mood-search"/><use class="cat-panic" href="#mood-panic"/><use class="cat-happy" href="#mood-happy"/></g></svg></div>
+  <button class="cat-driver driver-one" type="button" aria-label="Tortoiseshell kitten: stop and smile" aria-pressed="false" title="Tap to make the kitten smile"><svg aria-hidden="true" viewBox="0 0 44 35" shape-rendering="crispEdges"><g class="cat-turn"><use href="#catframe"/><use class="cat-find" href="#mood-search"/><use class="cat-panic" href="#mood-panic"/><use class="cat-happy" href="#mood-happy"/></g></svg></button>
+  <button class="cat-driver driver-two" type="button" aria-label="White-and-gray kitten: stop and smile" aria-pressed="false" title="Tap to make the kitten smile"><svg aria-hidden="true" viewBox="0 0 44 35" shape-rendering="crispEdges"><g class="cat-turn"><use href="#catframe"/><use class="cat-find" href="#mood-search"/><use class="cat-panic" href="#mood-panic"/><use class="cat-happy" href="#mood-happy"/></g></svg></button>
  </div>
- <button id="kitten-motion" type="button" aria-label="Pause kitten animation" aria-pressed="false" title="Pause kitten animation"><span aria-hidden="true">Ⅱ</span></button>
+ 
 </div>
-<span class="badge">V5.2 · Parking guide</span></header>
+<span class="badge">V5.3 · Parking guide</span></header>
 <main>
 <aside id="parking-controls" aria-label="Parking controls and details"><div class="top">
 <div id="city-controls" hidden><div class="section"><div class="controlrow"><label for="city" class="label">Explore a city</label><select id="city"><option value="la">Los Angeles</option><option value="lb">Long Beach</option><option value="cc">Culver City</option><option value="pa">Pasadena</option><option value="sa">Santa Ana</option></select></div><p id="city-note" class="caption"></p><details id="city-links"><summary class="caption">Official city parking links</summary><ul class="source-list" id="city-source-list"></ul></details></div>
@@ -935,28 +1025,28 @@ header .brand{grid-row:1;grid-column:1}header .badge{grid-row:1;grid-column:2}
 <form id="destination-form" class="section">
 <label for="destination" class="label">Where are you going?</label>
 <div class="destination-row"><input id="destination" class="query" type="search" placeholder="Venue, address, or coordinates" maxlength="180" autocomplete="off" aria-label="Destination" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destination-matches" required><button class="primary" type="submit">Find</button></div>
-<p class="caption helper">While you type, Photon suggests places. Routing uses OpenStreetMap; no GPS access needed.</p>
+<p class="caption helper desktop-help">While you type, Photon suggests places. Routing uses OpenStreetMap; no GPS access needed.</p>
 <p id="destination-status" class="caption helper" aria-live="polite"></p>
 <div id="destination-matches" role="listbox" aria-label="Destination suggestions"></div>
-<div class="controlrow helper"><label for="plan-radius" class="caption">Maximum walk</label><select id="plan-radius"><option value="0.25">¼ mile</option><option value="0.5" selected>½ mile</option><option value="1">1 mile</option><option value="2">2 miles</option></select></div>
-<div class="controlrow helper"><label class="caption" for="plan-stay">Parking duration</label><select id="plan-stay"><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">2 hours</option></select></div>
+<div class="compact-pair"><div class="controlrow helper"><label for="plan-radius" class="caption">Maximum walk</label><select id="plan-radius"><option value="0.25">¼ mile</option><option value="0.5" selected>½ mile</option><option value="1">1 mile</option><option value="2">2 miles</option></select></div>
+<div class="controlrow helper"><label class="caption" for="plan-stay">Parking duration</label><select id="plan-stay"><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">2 hours</option></select></div></div>
 
-<a href="#planner-results" class="mobile-hop">Jump to parking results ↓</a><div class="places"><button id="map-center" type="button">Use map center</button><button id="try-downtown" type="button">Try a downtown venue</button></div>
+<div class="planner-actions"><div class="places"><button id="map-center" type="button">Use map center</button><button id="try-downtown" type="button">Try downtown</button></div><a href="#planner-results" class="mobile-hop">Results ↓</a></div>
 </form>
-<div class="section"><p class="label">Local time (Pacific)</p><p id="planner-clock" class="caption"></p><p class="caption helper">Compares free and paid parking for your stay. Lower estimated prices come first.</p></div>
-<p class="caption helper">Walking routes: <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p>
+<div class="section planner-time"><p class="label">Pacific time</p><p id="planner-clock" class="caption"></p><p class="caption helper desktop-help">Compares free and paid parking for your stay. Lower estimated prices come first.</p></div>
+<p class="caption helper desktop-help">Walking routes: <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p>
 </section>
 <section id="cams-panel" role="tabpanel" aria-labelledby="cams-tab" hidden>
-<div class="section"><p class="label">Caltrans Districts 7 and 12</p><p class="caption">Public highway cameras across LA, Ventura and Orange counties. Choose an airport or Santa Ana to zoom in.</p></div>
+<div class="section desktop-help"><p class="label">Caltrans Districts 7 and 12</p><p class="caption">Public highway cameras across LA, Ventura and Orange counties. Choose an airport or Santa Ana to zoom in.</p></div>
 <div class="places camera-shortcuts" aria-label="Camera area">
 <button type="button" data-cam-area="la" aria-pressed="true">Downtown LA</button><button type="button" data-cam-area="" aria-pressed="false">All cameras</button><button type="button" data-cam-area="lax" aria-pressed="false">LAX</button><button type="button" data-cam-area="lgb" aria-pressed="false">Long Beach Airport</button><button type="button" data-cam-area="sna" aria-pressed="false">John Wayne Airport</button><button type="button" data-cam-area="sa" aria-pressed="false">Santa Ana</button></div>
 <p id="airport-source" class="caption helper" hidden><a href="https://abc7.com/weather/cams/lax/" target="_blank" rel="noopener noreferrer">ABC7 LAX airport webcam ↗</a></p>
-<a href="#camera-preview" class="mobile-hop">Jump to camera viewer ↓</a><div class="section"><label class="label" for="camera-search">Find a traffic camera</label><input id="camera-search" class="query" type="search" maxlength="80" placeholder="Freeway, place, or camera ID">
-<div class="controlrow helper"><label for="camera-route" class="caption">Freeway</label><select id="camera-route"><option value="">All freeways</option></select></div>
-<label class="caption helper inline-check"><input id="camera-offline" type="checkbox"> Include cameras listed out of service</label>
+<div class="section"><div class="camera-tools-head"><label class="label" for="camera-search">Find a traffic camera</label><a href="#camera-preview" class="mobile-hop">Viewer ↓</a></div><input id="camera-search" class="query" type="search" maxlength="80" placeholder="Freeway, place, or camera ID">
+<details class="mobile-details" open><summary>Freeway and camera status filters</summary><div class="controlrow helper"><label for="camera-route" class="caption">Freeway</label><select id="camera-route"><option value="">All freeways</option></select></div>
+<label class="caption helper inline-check"><input id="camera-offline" type="checkbox"> Include cameras listed out of service</label></details>
 <p class="caption helper" id="camera-status" aria-live="polite"></p><div id="camera-list"></div><button id="camera-more" class="secondary-button" type="button" hidden>Show more cameras</button>
 </div>
-<div class="section"><a class="caption" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer">Caltrans QuickMap ↗</a></div>
+<div class="section desktop-help"><a class="caption" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer">Caltrans QuickMap ↗</a></div>
 </section>
 <div id="public-panel" role="tabpanel" aria-labelledby="public-tab" hidden>
 <div class="section public-controls">
@@ -968,10 +1058,10 @@ header .brand{grid-row:1;grid-column:1}header .badge{grid-row:1;grid-column:2}
 </div>
 </div>
 <div id="curb-panel" role="tabpanel" aria-labelledby="curb-tab" hidden>
-<div class="section"><p class="label">Street parking time</p><label class="caption inline-check"><input id="street-now" type="checkbox" role="switch" checked> Use current day and time</label><p class="caption" id="street-clock"></p><p class="label">Historical parking odds</p><div class="places odds-controls"><select id="odds-day" aria-label="Parking odds day"><option value="">Pick a day</option></select><select id="odds-hour" aria-label="Parking odds hour"><option value="">Pick an hour (PT)</option></select></div>
+<div class="section"><div class="street-time-head"><p class="label">Street parking time</p><label class="caption inline-check"><input id="street-now" type="checkbox" role="switch" checked> Use current day and time</label></div><p class="caption" id="street-clock"></p><p class="label">Historical parking odds</p><div class="places odds-controls"><select id="odds-day" aria-label="Parking odds day"><option value="">Pick a day</option></select><select id="odds-hour" aria-label="Parking odds hour"><option value="">Pick an hour (PT)</option></select></div>
 <div class="legend" aria-label="Parking odds legend"><span><i style="--c:#1a7548"></i>70%+</span><span><i style="--c:#a86800"></i>40–69%</span><span><i style="--c:#ad353d"></i>Below 40%</span><span><i style="--c:#737d78"></i>Unmarked = no estimate</span></div>
 <p id="odds-note" class="caption" aria-live="polite">Choose a day and hour to see measured odds.</p></div><div class="section"><label for="search" class="label">Find a metered block or facility</label><input id="search" class="query" type="search" placeholder="Try Hollywood Blvd or Cardiff" autocomplete="off" maxlength="80"><div id="results" aria-label="Matching parking locations"></div>
-<div class="places" aria-label="Jump to an area"><button type="button" data-place="hollywood">Hollywood</button><button type="button" data-place="downtown">Downtown</button><button type="button" data-place="fairfax">Fairfax</button><button type="button" data-place="venice">Venice</button><button type="button" data-place="westwood">Westwood</button></div></div>
+<details id="area-shortcuts" class="mobile-details" open><summary>Jump to a neighborhood</summary><div class="places" aria-label="Jump to an area"><button type="button" data-place="hollywood">Hollywood</button><button type="button" data-place="downtown">Downtown</button><button type="button" data-place="fairfax">Fairfax</button><button type="button" data-place="venice">Venice</button><button type="button" data-place="westwood">Westwood</button></div></details></div>
 <div class="section"><p class="label">Map layers</p><div class="layers">
 <label><input id="show-meter" type="checkbox" checked><span class="swatch" style="--c:var(--meter)"></span>Meters &amp; parking guides</label>
 <label><input id="show-sweep" type="checkbox"><span class="swatch" style="--c:var(--sweep)"></span>Sweeping</label>
@@ -1126,7 +1216,7 @@ function showCity(move){
  for(const [title,url] of c.urls){const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=title;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li)}
  const district=E('show-permit');district.disabled=!['la','pa'].includes(selected);
  E('district-label').textContent=selected==='pa'?'Meter districts':district.disabled?'Permit map in city links':'Permit districts';
- for(const b of document.querySelectorAll('[data-place]'))b.hidden=selected!=='la';
+ E('area-shortcuts').hidden=selected!=='la';for(const b of document.querySelectorAll('[data-place]'))b.hidden=selected!=='la';
  streetTime();
  search.value='';results.replaceChildren();map.closePopup();
 
@@ -1421,7 +1511,7 @@ function chooseDestination(name,lat,lng){
  if(!fits(lat,lng))return;
  stopDestination();dst.value=name;
  target={kind:'destination',name,lat,lng};
- dstStatus.textContent='Pinned: '+name+'. Using local Pacific time.';map.closePopup();void renderPlan(true);
+ dstStatus.dataset.kind='pinned';dstStatus.textContent='Pinned: '+name+'. Using local Pacific time.';map.closePopup();void renderPlan(true);
 }
 function renderMatches(a){
  shown=a;activeSuggestion=-1;matchList.replaceChildren();dst.removeAttribute('aria-activedescendant');
@@ -1468,7 +1558,7 @@ async function lookupPlace(q,seq,submitted){
  }
 }
 dst.addEventListener('input',()=>{
- stopDestination();const q=dst.value.trim();dstStatus.textContent='';if(q.length<4||/^-?\d+[.,]/.test(q))return;
+ stopDestination();delete dstStatus.dataset.kind;const q=dst.value.trim();dstStatus.textContent='';if(q.length<4||/^-?\d+[.,]/.test(q))return;
  renderMatches(localMatches(q));const seq=querySeq;queryTimer=setTimeout(()=>lookupPlace(q,seq,false),650);
 });
 dst.addEventListener('keydown',e=>{
@@ -1483,12 +1573,12 @@ dst.addEventListener('keydown',e=>{
 E('destination-form').addEventListener('submit',e=>{
  e.preventDefault();const q=dst.value.trim();if(!q)return;
  const pick=shown[activeSuggestion]||shown[0];if(pick){chooseDestination(pick.title,pick.y,pick.x);return}
- stopDestination();
+ stopDestination();delete dstStatus.dataset.kind;
  const c=q.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
  if(c){if(fits(+c[1],+c[2]))chooseDestination('Dropped destination',+c[1],+c[2]);else dstStatus.textContent='Enter coordinates in the LA or Orange County area.';return;}
  dstStatus.textContent='Searching for '+q+'…';void lookupPlace(q,querySeq,true);
 });
-E('map-center').addEventListener('click',()=>{const c=map.getCenter();if(fits(c.lat,c.lng))chooseDestination('Map-center destination',c.lat,c.lng);else dstStatus.textContent='Pan to LA or Orange County first.'});
+E('map-center').addEventListener('click',()=>{delete dstStatus.dataset.kind;const c=map.getCenter();if(fits(c.lat,c.lng))chooseDestination('Map-center destination',c.lat,c.lng);else dstStatus.textContent='Pan to LA or Orange County first.'});
 E('try-downtown').addEventListener('click',()=>selected==='sa'?chooseDestination('4th Street Market',33.74737,-117.86547):chooseDestination('Walt Disney Concert Hall',34.05543,-118.24991));
 for(const id of ['plan-radius','plan-stay'])E(id).addEventListener('change',()=>renderPlan(true));
 setInterval(()=>{if(!document.hidden)renderPlan(false,false);},30000);
@@ -1750,25 +1840,19 @@ for(const b of document.querySelectorAll('[data-cam-area]'))b.addEventListener('
 camMore.addEventListener('click',()=>{cameraCap+=45;renderCameras()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&liveVideo){liveVideo.pause();}});
 
-const kittenButton=E('kitten-motion'), kittenBanner=kittenButton.closest('.kitten-banner');
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let kittensPaused=reduceMotion.matches;
-function renderKittens(){
- kittenBanner.dataset.paused=String(kittensPaused);
- const action=(kittensPaused?'Play':'Pause')+' kitten animation';
- kittenButton.setAttribute('aria-label',action);kittenButton.title=action;
- kittenButton.setAttribute('aria-pressed',String(kittensPaused));
- kittenButton.firstElementChild.textContent=kittensPaused?'▶':'Ⅱ';
+for(const cat of document.querySelectorAll('.cat-driver')){
+ cat.addEventListener('click',()=>{
+  const happy=cat.dataset.happy!=='true';cat.dataset.happy=String(happy);
+  cat.setAttribute('aria-pressed',String(happy));
+ });
 }
-kittenButton.addEventListener('click',()=>{
- kittensPaused=!kittensPaused;
- if(!kittensPaused)kittenBanner.dataset.userPlay='true';
- renderKittens();
-});
-reduceMotion.addEventListener('change',e=>{
- kittensPaused=e.matches;delete kittenBanner.dataset.userPlay;renderKittens();
-});
-renderKittens();
+// Secondary controls start open on wide screens and compact on phones,
+// without overwriting a visitor’s choice when they switch app tabs.
+const narrowLayout=matchMedia('(max-width:880px)');
+function syncExtraFilters(){
+ for(const block of document.querySelectorAll('.mobile-details'))block.open=!narrowLayout.matches;
+}
+syncExtraFilters();narrowLayout.addEventListener('change',syncExtraFilters);
 
 const mapLayout=document.querySelector('main'),camDivider=E('camera-resize'),desktopCamera=matchMedia('(min-width:881px)');
 let cameraWidth=null,cameraDrag=null,mapResizeFrame=0;
